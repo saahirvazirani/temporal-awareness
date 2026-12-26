@@ -66,6 +66,11 @@ def normalize_pair(a: float, b: float) -> tuple[float, float]:
     if a < 0 or b < 0:
         raise ValueError("a and b must be non-negative")
 
+    if math.isinf(a):
+        return (0.5, 0.5) if math.isinf(b) else (1.0, 0.0)
+    if math.isinf(b):
+        return 0.0, 1.0
+
     if a + b < _EPS:
         return 0.5, 0.5
 
